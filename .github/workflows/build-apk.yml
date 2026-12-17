@@ -30,21 +30,7 @@ jobs:
         run: unzip -q -o '電力座標導航APP_Android原型_v1.1_附近定位.zip' -d build-source
 
       - name: Align Java and Kotlin targets
-        run: |
-          python3 - <<'PATCH'
-          from pathlib import Path
-          p = Path('build-source/PowerCoordinateNavigator/app/build.gradle.kts')
-          s = p.read_text()
-          s = s.replace('android {
-', 'android {
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
-    kotlinOptions { jvmTarget = "17" }
-', 1)
-          p.write_text(s)
-          PATCH
+        run: python3 -c 'from pathlib import Path; p=Path("build-source/PowerCoordinateNavigator/app/build.gradle.kts"); s=p.read_text(); p.write_text(s.replace("android {\n", "android {\n    compileOptions {\n        sourceCompatibility = JavaVersion.VERSION_17\n        targetCompatibility = JavaVersion.VERSION_17\n    }\n    kotlinOptions { jvmTarget = \"17\" }\n", 1))'
 
       - name: Build debug APK
         run: gradle -p build-source/PowerCoordinateNavigator assembleDebug
